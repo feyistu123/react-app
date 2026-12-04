@@ -1,4 +1,6 @@
+import { useState } from "react";
 import Alert from "./components/Alert";
+import Button from "./components/Button";
 import ListGroup from "./components/ListGroup";
 
 function App() {
@@ -8,6 +10,8 @@ function App() {
     console.log(item);
   };
 
+  const [alertVisible, setAlertVisible] =useState(false);
+
   return (
     <div>
       <ListGroup
@@ -15,9 +19,18 @@ function App() {
         heading="Cities"
         onSelectItem={handleSelectItem}
       />
-      <Alert>
-        Hello <span>World</span>
-      </Alert>
+      {alertVisible && (
+        <Alert onClose={() => {
+          setAlertVisible(false);
+        }}>
+          My <span>alert</span>
+        </Alert>
+      )}
+      <Button onClick={() => {
+        setAlertVisible(true);
+      }}>
+        My Button
+      </Button>
     </div>
   );
 }
